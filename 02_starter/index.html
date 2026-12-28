@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星港突围 STARPORT BREAKOUT · 起始工程</title>
+<style>
+  :root { --bg:#05080f; --panel:#0a1622; --line:#1b4a63; --cyan:#67f2ff; --dim:#7fa3bb; --amber:#ffd166; --green:#35e07a; --text:#d7ecff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; }
+  #app { width: min(100vw, 1600px); margin: 0 auto; padding: 28px 36px 48px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+  h1 { font-size: 28px; letter-spacing: 3px; margin: 0; color: var(--cyan); }
+  h1 small { display: block; font-size: 12px; letter-spacing: 5px; color: var(--dim); font-weight: 400; margin-top: 4px; }
+  .tag { font-size: 12px; border: 1px solid var(--amber); color: var(--amber); border-radius: 999px; padding: 3px 12px; }
+  .grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; margin-top: 22px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+  .card h2 { font-size: 14px; letter-spacing: 2px; color: var(--amber); margin: 0 0 10px; font-weight: 600; }
+  ul { margin: 0; padding-left: 20px; line-height: 1.75; font-size: 14px; }
+  code { background: #0f2233; border-radius: 4px; padding: 1px 6px; color: var(--cyan); font-size: 13px; }
+  .todo { list-style: none; padding: 0; }
+  .todo li { position: relative; padding: 5px 0 5px 26px; border-bottom: 1px dashed #12293a; font-size: 14px; line-height: 1.65; }
+  .todo li::before { content: "☐"; position: absolute; left: 0; top: 5px; color: var(--dim); }
+  .todo li b { color: var(--cyan); font-weight: 600; }
+  .ok { color: var(--green); }
+  #stage { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); border-radius: 12px; background: radial-gradient(ellipse at 50% 40%, #0b1a2b, #04070d 70%); display: block; }
+  #status { margin-top: 10px; font-size: 13px; color: var(--dim); }
+  footer { margin-top: 26px; font-size: 12px; color: var(--dim); }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>星港突围 STARPORT BREAKOUT<small>STARTER PROJECT · 起始工程（只给骨架，规则逻辑请自己写）</small></h1>
+    <span class="tag">ClawHunt #15217 · 俯视角射击 · 困难</span>
+  </header>
+
+  <div class="grid">
+    <div>
+      <canvas id="stage" width="1280" height="720"></canvas>
+      <div id="status">载入中…</div>
+    </div>
+    <div>
+      <div class="card">
+        <h2>任务（一句话）</h2>
+        <ul>
+          <li>做一款 Three.js 俯视角竞技场射击：<b>6 波共 47 架敌机 + Boss「守望者 WARDEN」双阶段</b>，在 100 HP 内通关（VICTORY）。</li>
+          <li>数值以 <code>data/level-config.json</code> 为唯一真相（<code>src/config.js</code> 已由它生成，可直接用）。</li>
+          <li>验收：<code>04_rubric/rubric.md</code> 29 条（V/F/Q/P，满分 100，通过线 85）。</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h2>TODO 清单（你要实现的）</h2>
+        <ul class="todo">
+          <li data-k="core"><b>src/core.js</b>　60 Hz 确定性规则核心：状态机 / 移动 / 瞄准开火 / 三武器 / 冲刺 / EMP / 四类敌人 AI / Boss 双阶段 / 6 波 / 拾取 / 计分连击 / 胜负结算</li>
+          <li data-k="render"><b>src/render.js</b>　Three.js 场景：竞技场 + 玩家 + 敌人 + InstancedMesh 弹幕 + 拾取物 + 特效 + HUD 所需数据（只读 state）</li>
+          <li data-k="main"><b>src/main.js</b>　键鼠输入 / 60 Hz 定步长主循环 / HUD 与 <code>document.documentElement.dataset.*</code> 同步 / 测试接口 <code>window.__SB__</code></li>
+          <li data-k="audio"><b>src/audio.js</b>　WebAudio 合成音效（无音频文件）</li>
+          <li data-k="hud"><b>index.html</b>　HUD 与 4 个覆盖层（标题 / 暂停 / 胜利 / 失败）</li>
+          <li data-k="test"><b>tests/</b>　规则单测（建议 ≥ 30 项）+ 自动试玩回归</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>不会写？先看 <code>RUNBOOK.md</code>（40 分钟工作流）与 <code>docs/design_spec.md</code>（接口与数据字典）；想对照成品：<code>../03_reference_solution/index.html</code>（需用静态服务器打开）。</footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

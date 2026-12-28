@@ -1,0 +1,263 @@
+{
+  "game": "星港突围 STARPORT BREAKOUT",
+  "generatedAt": "2026-12-28T09:39:11.603Z",
+  "rubricTotal": 29,
+  "passed": 29,
+  "failed": 0,
+  "weightTotal": 100,
+  "weightGot": 100,
+  "weightedScore": 100,
+  "passLine": 85,
+  "pass": true,
+  "durationMs": 21240,
+  "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "node": "v22.23.2",
+  "nodeReference": {
+    "phase": "VICTORY",
+    "tick": 5845,
+    "score": 40725,
+    "kills": 61,
+    "hp": 82
+  },
+  "browserResult": {
+    "phase": "VICTORY",
+    "tick": 5505,
+    "score": 53045,
+    "kills": 63,
+    "hp": 100
+  },
+  "results": [
+    {
+      "id": "P01",
+      "name": "题目包五部分目录齐全（01_requirement / 02_starter / 03_reference_solution / 04_rubric / 05_sources）",
+      "weight": 4,
+      "star": false,
+      "pass": true,
+      "detail": "5 个目录全部存在"
+    },
+    {
+      "id": "P02",
+      "name": "根 README.md 存在且含「四部分对应关系」与验收标准对照表",
+      "weight": 4,
+      "star": false,
+      "pass": true,
+      "detail": "README 10383 字符，含四部分对应表与验收标准对照"
+    },
+    {
+      "id": "P03",
+      "name": "node --test 40 项单元测试全部通过（# fail 0）",
+      "weight": 4,
+      "star": false,
+      "pass": true,
+      "detail": "# pass 40 / # fail 0"
+    },
+    {
+      "id": "P04",
+      "name": "LICENSE 与 05_sources/SOURCES_AND_LICENSE.md 存在并写明授权",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "LICENSE + SOURCES_AND_LICENSE.md 存在"
+    },
+    {
+      "id": "V02",
+      "name": "标题画面：主标题「星港突围」、副标题、按键说明与「按 Enter 开始」均可见",
+      "weight": 4,
+      "star": false,
+      "pass": true,
+      "detail": "标题覆盖层可见，含主标题/副标题/按键说明/开始提示"
+    },
+    {
+      "id": "V01",
+      "name": "16:9 舞台 1280×720：画布铺满，HUD 三块（HP / WAVE / SCORE）可见",
+      "weight": 4,
+      "star": false,
+      "pass": true,
+      "detail": "canvas 1280×720 (16:9)，HP / WAVE / SCORE 三块可见"
+    },
+    {
+      "id": "F02",
+      "name": "初始 TITLE；按 Enter 进入 PLAYING（wave 1）",
+      "weight": 4,
+      "star": false,
+      "pass": true,
+      "detail": "title → playing / wave 1 / hp 100"
+    },
+    {
+      "id": "Q04",
+      "name": "性能：浏览器内整局 5845 tick 自动模拟耗时 < 3000 ms",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "浏览器内整局自动模拟 109 ms"
+    },
+    {
+      "id": "Q05",
+      "name": "确定性：同种子两次 jump(victory) 的 snapshot JSON 完全一致",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "两次 jump(victory) snapshot JSON 完全一致（480 字符）"
+    },
+    {
+      "id": "Q01",
+      "name": "默认种子 20 自动通关：Node 定数 tick 5845 / score 40725 / kills 61 / hp 82；浏览器同种子亦通关且偏差在容差内",
+      "weight": 4,
+      "star": true,
+      "pass": true,
+      "detail": "Node: tick 5845 / score 40725 / kills 61 / hp 82；浏览器: tick 5505 / score 53045 / kills 63 / hp 100（V8 末位差异在容差内）"
+    },
+    {
+      "id": "F09",
+      "name": "跳转 victory 场景：VICTORY、胜利面板可见、面板总分 = state.score",
+      "weight": 4,
+      "star": false,
+      "pass": true,
+      "detail": "胜利面板可见，v-total = 53045（= state.score）"
+    },
+    {
+      "id": "V08",
+      "name": "胜利「突围成功」/ 失败「机体损毁」覆盖层分别在对应 phase 显示",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "victory「突围成功」/ gameover「机体损毁」覆盖层均可见且其他层关闭"
+    },
+    {
+      "id": "Q02",
+      "name": "清波后进入 INTERMISSION（180 tick 倒计时），再自动进入 wave 2",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "清空 wave1 → INTERMISSION（180 tick 倒计时）→ PLAYING wave 2"
+    },
+    {
+      "id": "V03",
+      "name": "战斗画面可见玩家机体（亮青色像素 ≥ 80，区别于暗青色网格线）",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "red=1078 amber=248 violet=9 cyanBright=5965 green=1031"
+    },
+    {
+      "id": "V04",
+      "name": "wave3 画面同时出现 ≥ 2 种敌人色簇（红无人机 / 琥珀喷吐者 / 紫冲锋者）",
+      "weight": 4,
+      "star": true,
+      "pass": true,
+      "detail": "wave3 存活敌人 drone+drone+charger；色相簇 red=1714 amber=248 violet=2669 cyanBright=7349 green=1712"
+    },
+    {
+      "id": "V05",
+      "name": "Boss 战：出现「守望者 WARDEN」血条且 #boss-fill 宽度 = bossHp / 1850",
+      "weight": 4,
+      "star": false,
+      "pass": true,
+      "detail": "bossHp=1705/1850 → #boss-fill 92.1622%；守望者 WARDEN · 阶段 1"
+    },
+    {
+      "id": "Q03",
+      "name": "Boss 二阶段：data-boss-phase=2 且 bossHp ≤ 925（≤ 50%）",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "data-boss-phase=2，bossHp=850 ≤ 925（50%）"
+    },
+    {
+      "id": "V06",
+      "name": "HUD HP 条宽度 = hp / 100 × 100%（与 status.hp 一致）",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "hp=100 → #hp-fill width=100%，文案「100 / 100」"
+    },
+    {
+      "id": "V07",
+      "name": "按 2 切武器后：chip[data-w=1] 高亮、data-weapon=1，chip 与 state 同步",
+      "weight": 4,
+      "star": false,
+      "pass": true,
+      "detail": "weapon=1，data-weapon=1，chip active 序列 [0,1,0]"
+    },
+    {
+      "id": "V09",
+      "name": "暂停覆盖层：按 P 后 #overlay-pause 可见且含「已暂停」文案",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "pause 覆盖层可见（已暂停），再按 P 恢复 playing"
+    },
+    {
+      "id": "F10",
+      "name": "start() 重开：wave 1、hp 100、score 0、tick 0→1",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "start() → wave 1 / hp 100 / score 0 / tick 0 → 1"
+    },
+    {
+      "id": "F03",
+      "name": "真实键盘 KeyD 按住 0.7s：玩家 x 坐标明显增大（> +1.5）",
+      "weight": 4,
+      "star": false,
+      "pass": true,
+      "detail": "x 0.00 → 4.88（Δ=4.88）"
+    },
+    {
+      "id": "F04",
+      "name": "鼠标移动改变瞄准方向；按住左键开火后 stats.shots > 0",
+      "weight": 4,
+      "star": false,
+      "pass": true,
+      "detail": "aim=(0.46,-0.89)，按住左键 0.5s 射击 +2 发"
+    },
+    {
+      "id": "F05",
+      "name": "按 Shift 触发冲刺：stats.dashes ≥ 1 且 dashCd > 0",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "dashes 0 → 1，dashCd=85"
+    },
+    {
+      "id": "F06",
+      "name": "按 2 / 3 切换武器：state.player.weapon 依次为 1、2",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "Digit2 → weapon 1；Digit3 → weapon 2"
+    },
+    {
+      "id": "F07",
+      "name": "按 X 使用 EMP：bombs 2 → 1 且 stats.bombsUsed = 1（一次按键只消耗一颗）",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "bombs 2 → 1，stats.bombsUsed=1"
+    },
+    {
+      "id": "F08",
+      "name": "按 P 暂停（state.phase = PAUSED）、再按 P 恢复 PLAYING",
+      "weight": 3,
+      "star": false,
+      "pass": true,
+      "detail": "state.phase: PAUSED → PLAYING"
+    },
+    {
+      "id": "Q06",
+      "name": "资源零外链：全部请求为 127.0.0.1 本机静态资源",
+      "weight": 2,
+      "star": false,
+      "pass": true,
+      "detail": "本机静态请求 16 次，外部请求 0 次（three.js 为本地 vendor 副本）"
+    },
+    {
+      "id": "F01",
+      "name": "运行期零 console error / pageerror，全部请求仅本机静态资源（无外链）",
+      "weight": 4,
+      "star": true,
+      "pass": true,
+      "detail": "pageerror 0 条 / console error 0 条（两页合计）"
+    }
+  ]
+}
