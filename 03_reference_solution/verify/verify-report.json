@@ -1,6 +1,6 @@
 {
   "game": "星港突围 STARPORT BREAKOUT",
-  "generatedAt": "2026-12-28T09:39:11.603Z",
+  "generatedAt": "2026-12-28T11:09:33.372Z",
   "rubricTotal": 29,
   "passed": 29,
   "failed": 0,
@@ -9,7 +9,7 @@
   "weightedScore": 100,
   "passLine": 85,
   "pass": true,
-  "durationMs": 21240,
+  "durationMs": 22108,
   "browser": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
   "node": "v22.23.2",
   "nodeReference": {
@@ -89,7 +89,7 @@
       "weight": 3,
       "star": false,
       "pass": true,
-      "detail": "浏览器内整局自动模拟 109 ms"
+      "detail": "浏览器内整局自动模拟 170 ms"
     },
     {
       "id": "Q05",
@@ -137,7 +137,7 @@
       "weight": 3,
       "star": false,
       "pass": true,
-      "detail": "red=1078 amber=248 violet=9 cyanBright=5965 green=1031"
+      "detail": "red=1079 amber=248 violet=10 cyanBright=5965 green=1031"
     },
     {
       "id": "V04",
@@ -145,7 +145,7 @@
       "weight": 4,
       "star": true,
       "pass": true,
-      "detail": "wave3 存活敌人 drone+drone+charger；色相簇 red=1714 amber=248 violet=2669 cyanBright=7349 green=1712"
+      "detail": "wave3 存活敌人 drone+drone+charger；色相簇 red=1712 amber=248 violet=2671 cyanBright=7349 green=1710"
     },
     {
       "id": "V05",
@@ -201,7 +201,7 @@
       "weight": 4,
       "star": false,
       "pass": true,
-      "detail": "x 0.00 → 4.88（Δ=4.88）"
+      "detail": "x 0.00 → 4.50（Δ=4.50）"
     },
     {
       "id": "F04",
@@ -209,7 +209,7 @@
       "weight": 4,
       "star": false,
       "pass": true,
-      "detail": "aim=(0.46,-0.89)，按住左键 0.5s 射击 +2 发"
+      "detail": "aim=(0.48,-0.88)，按住左键开火射击 +2 发"
     },
     {
       "id": "F05",
@@ -217,7 +217,7 @@
       "weight": 3,
       "star": false,
       "pass": true,
-      "detail": "dashes 0 → 1，dashCd=85"
+      "detail": "dashes 0 → 1，dashCd=91"
     },
     {
       "id": "F06",

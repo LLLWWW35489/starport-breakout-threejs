@@ -425,31 +425,39 @@ try {
     assert(Math.abs(aim.ax) > 0.05, '鼠标移动后瞄准未变化 ' + JSON.stringify(aim));
     const s0 = await live.evaluate(() => window.__SB__.state.stats.shots);
     await live.mouse.down();
-    await live.waitForTimeout(500);
+    // 轮询等待开火计数增长（最多 2.5 s），避免无头软件渲染偶发卡帧造成假失败
+    let fired = true;
+    try { await live.waitForFunction((n) => window.__SB__.state.stats.shots > n, s0, { timeout: 2500, polling: 50 }); }
+    catch (e) { fired = false; }
+    await live.waitForTimeout(120);
     await live.mouse.up();
     const s1 = await live.evaluate(() => window.__SB__.state.stats.shots);
-    assert(s1 - s0 > 0, 'shots ' + s0 + ' → ' + s1);
-    return 'aim=(' + aim.ax.toFixed(2) + ',' + aim.az.toFixed(2) + ')，按住左键 0.5s 射击 +' + (s1 - s0) + ' 发';
+    assert(fired && s1 - s0 > 0, 'shots ' + s0 + ' → ' + s1);
+    return 'aim=(' + aim.ax.toFixed(2) + ',' + aim.az.toFixed(2) + ')，按住左键开火射击 +' + (s1 - s0) + ' 发';
   });
 
   await test('F05', async () => {
     const d0 = await live.evaluate(() => window.__SB__.state.stats.dashes);
     await live.keyboard.down('ShiftLeft');
-    await live.waitForTimeout(180);
+    // 轮询等待冲刺计数 +1（最多 3 s），不依赖固定等待时长
+    let dashed = true;
+    try { await live.waitForFunction((n) => window.__SB__.state.stats.dashes >= n, d0 + 1, { timeout: 3000, polling: 50 }); }
+    catch (e) { dashed = false; }
+    await live.waitForTimeout(80);
     await live.keyboard.up('ShiftLeft');
-    await live.waitForTimeout(200);
     const r = await live.evaluate(() => ({ dashes: window.__SB__.state.stats.dashes, cd: window.__SB__.state.player.dashCd }));
-    assert(r.dashes - d0 >= 1 && r.cd > 0, JSON.stringify(r));
+    assert(dashed && r.dashes - d0 >= 1 && r.cd > 0, JSON.stringify(r));
     return 'dashes ' + d0 + ' → ' + r.dashes + '，dashCd=' + r.cd;
   });
 
   await test('F06', async () => {
     await live.keyboard.press('Digit2');
-    await live.waitForTimeout(350);
-    const w1 = await live.evaluate(() => window.__SB__.state.player.weapon);
+    let w1 = -1, w2 = -1;
+    try { await live.waitForFunction(() => window.__SB__.state.player.weapon === 1, null, { timeout: 2000, polling: 50 }); } catch (e) {}
+    w1 = await live.evaluate(() => window.__SB__.state.player.weapon);
     await live.keyboard.press('Digit3');
-    await live.waitForTimeout(350);
-    const w2 = await live.evaluate(() => window.__SB__.state.player.weapon);
+    try { await live.waitForFunction(() => window.__SB__.state.player.weapon === 2, null, { timeout: 2000, polling: 50 }); } catch (e) {}
+    w2 = await live.evaluate(() => window.__SB__.state.player.weapon);
     assert(w1 === 1 && w2 === 2, 'weapon ' + w1 + ',' + w2);
     return 'Digit2 → weapon 1；Digit3 → weapon 2';
   });
@@ -457,7 +465,7 @@ try {
   await test('F07', async () => {
     const b0 = await live.evaluate(() => window.__SB__.state.player.bombs);
     await live.keyboard.press('KeyX');
-    await live.waitForTimeout(350);
+    try { await live.waitForFunction((n) => window.__SB__.state.player.bombs === n, b0 - 1, { timeout: 2000, polling: 50 }); } catch (e) {}
     const r = await live.evaluate(() => ({ bombs: window.__SB__.state.player.bombs, used: window.__SB__.state.stats.bombsUsed }));
     assert(r.bombs === b0 - 1 && r.used === 1, 'bombs ' + r.bombs + ' used ' + r.used + ' (b0=' + b0 + ')');
     return 'bombs ' + b0 + ' → ' + r.bombs + '，stats.bombsUsed=1';
@@ -465,10 +473,10 @@ try {
 
   await test('F08', async () => {
     await live.keyboard.press('KeyP');
-    await live.waitForTimeout(250);
+    try { await live.waitForFunction(() => window.__SB__.state.phase === 'PAUSED' && document.getElementById('overlay-pause').classList.contains('on'), null, { timeout: 2000, polling: 50 }); } catch (e) {}
     const a = await live.evaluate(() => ({ phase: window.__SB__.state.phase, on: document.getElementById('overlay-pause').classList.contains('on') }));
     await live.keyboard.press('KeyP');
-    await live.waitForTimeout(250);
+    try { await live.waitForFunction(() => window.__SB__.state.phase === 'PLAYING', null, { timeout: 2000, polling: 50 }); } catch (e) {}
     const b = await live.evaluate(() => window.__SB__.state.phase);
     assert(a.phase === 'PAUSED' && a.on, JSON.stringify(a));
     assert(b === 'PLAYING', b);
